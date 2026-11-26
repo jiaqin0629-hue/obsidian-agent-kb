@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "obsidian-rag": {
+      "type": "stdio",
+      "command": "wsl.exe",
+      "args": [
+        "-d",
+        "Ubuntu",
+        "--",
+        "/home/<WSL_USER>/obsidian-rag/.venv/bin/python",
+        "/home/<WSL_USER>/obsidian-rag/mcp_server.py"
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# Core runtime dependencies for obsidian-rag (WSL2 Python 3.11+)
+# IMPORTANT: mcp is pinned to 1.x (1.30.0) because mcp_server.py uses MCP Python SDK v1 APIs.
+fastapi==0.141.1
+uvicorn==0.53.0
+chromadb==1.5.9
+sentence-transformers==6.1.0
+watchdog==6.0.0
+mcp==1.30.0
+pydantic==2.13.5
+httpx==0.28.1
+httpx-sse==0.4.3

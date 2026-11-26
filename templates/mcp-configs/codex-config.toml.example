@@ -1,0 +1,12 @@
+# Append to C:\Users\<YOUR_USER>\.codex\config.toml
+# Replace <WSL_USER> with your actual WSL2 Ubuntu username
+
+[mcp_servers.obsidian_rag]
+command = "wsl.exe"
+args = [
+  "-d",
+  "Ubuntu",
+  "--",
+  "/home/<WSL_USER>/obsidian-rag/.venv/bin/python",
+  "/home/<WSL_USER>/obsidian-rag/mcp_server.py"
+]

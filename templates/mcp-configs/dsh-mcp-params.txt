@@ -1,0 +1,11 @@
+# DeepSeek Harness / WorkBuddy Desktop UI MCP Parameters
+# Transport: stdio
+# Replace <WSL_USER> with your actual WSL2 Ubuntu username
+
+Name: obsidian-rag
+Command: wsl.exe
+Args (JSON Array):
+["-d", "Ubuntu", "--", "/home/<WSL_USER>/obsidian-rag/.venv/bin/python", "/home/<WSL_USER>/obsidian-rag/mcp_server.py"]
+
+Args (Space-separated, if UI uses a single input box):
+-d Ubuntu -- /home/<WSL_USER>/obsidian-rag/.venv/bin/python /home/<WSL_USER>/obsidian-rag/mcp_server.py

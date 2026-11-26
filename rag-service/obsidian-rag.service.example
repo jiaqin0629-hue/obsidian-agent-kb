@@ -1,0 +1,18 @@
+# Copy to: ~/.config/systemd/user/obsidian-rag.service
+# Replace <WSL_USER> with your actual WSL2 Ubuntu username, then run:
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now obsidian-rag.service
+
+[Unit]
+Description=Obsidian RAG FastAPI Search Server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/<WSL_USER>/obsidian-rag
+ExecStart=/bin/bash /home/<WSL_USER>/obsidian-rag/start_server.sh
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

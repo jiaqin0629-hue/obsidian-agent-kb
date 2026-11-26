@@ -1,6 +1,14 @@
 # Obsidian × 多 AI Agent 本地知识库与 RAG 协作方案
 
+<p align="center">
+  <a href="./README_EN.md">English</a> | <strong>简体中文</strong>
+</p>
+
 一套面向 **Windows (PowerShell) + WSL2 (Ubuntu)** 混合开发环境的本地知识库协作方案，让 **Antigravity、Codex CLI、Claude Code / Bao Code、DeepSeek Harness、WorkBuddy、Cline、Hermes** 等多个 AI Agent 共享同一套 Obsidian 长期记忆、统一的跨端交接单协议与本地语义检索（Chroma + FastAPI + MCP），实现 **「过程态用完即焚，结果态结构化入库」**。
+
+<!-- 效果图占位：将你的验收截图放入 docs/images/ 后取消下方注释即可展示 -->
+<!-- ![Obsidian Agent KB 演示效果图](./docs/images/demo-overview.png) -->
+> 📸 **效果图预留位**：可将 Obsidian 图谱过滤、MCP 连通状态与跨 Agent 交接实测截图放入 [`docs/images/`](./docs/images/)，并在上方替换为实际图片路径。
 
 ---
 
@@ -124,7 +132,32 @@ curl.exe -s --noproxy "*" http://localhost:8765/stats
 
 ---
 
-## 日常 4 种模式使用口令
+## 日常 4 种模式使用口令与全流程闭环
+
+```mermaid
+flowchart TD
+    Start["开始任务 / 新会话"] --> A1["模式 A：按需检索历史知识"]
+    A1 --> A2{"WSL2 RAG MCP 是否可用且有结果?"}
+    A2 -- "是" --> A3["调用 search_vault 语义检索并映射路径"]
+    A2 -- "否（降级兜底）" --> A4["按文件名与 Frontmatter 本地筛选 Vault"]
+    A3 --> Work["读取 1~2 篇关键笔记并执行开发任务"]
+    A4 --> Work
+
+    Work --> CheckLong{"需要中断 / 对话过长?"}
+    CheckLong -- "是（口令或模型提醒确认）" --> B1["模式 B：写入 .agent-tmp/handoff.md（UTF-8 + LF）"]
+    B1 --> C1["模式 C：新会话或切换另一 Agent 输入“恢复进度”"]
+    C1 --> Work
+
+    CheckLong -- "否，任务完成并验收" --> D1["模式 D：提炼结论写入 00_Inbox/Agent_Tasks/"]
+    D1 --> D2{"校验归档文件存在且大小 > 0?"}
+    D2 -- "否" --> Abort["立即中止清理并告警"]
+    D2 -- "是" --> D3["打印待删绝对路径 + 三重路径校验 + 用户确认"]
+    D3 --> D4["按环境命令安全删除 .agent-tmp/"]
+
+    D4 --> Weekly["每周整理（10~15 分钟）"]
+    Weekly --> W1["高价值经验晋升至 20_Knowledge/ 并关联 10_Projects/"]
+    Weekly --> W2["一次性琐碎流水归档或删除"]
+```
 
 | 模式 | 触发口令 / 时机 | 执行行为 |
 | :--- | :--- | :--- |
